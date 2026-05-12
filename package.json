@@ -1,0 +1,28 @@
+{
+  "name": "cyberpunk-amoled",
+  "displayName": "Cyberpunk AMOLED",
+  "description": "A true AMOLED black theme with cyberpunk neon vibes — hotpink, cyan, lime, and electric highlights.",
+  "version": "1.0.0",
+  "publisher": "you",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cyberpunk AMOLED",
+        "uiTheme": "vs-dark",
+        "path": "./themes/cyberpunk-amoled-color-theme.json"
+      }
+    ]
+  },
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "license": "MIT"
+}

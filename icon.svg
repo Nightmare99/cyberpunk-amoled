@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff69b4;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00ffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00ff00;stop-opacity:1" />
+    </linearGradient>
+    <filter id="neon">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="neonStrong">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="256" height="256" rx="24" fill="#000000" />
+
+  <!-- Outer border glow -->
+  <rect x="4" y="4" width="248" height="248" rx="20" fill="none"
+        stroke="url(#glow)" stroke-width="2" opacity="0.6" filter="url(#neon)" />
+
+  <!-- Grid lines (cyberpunk aesthetic) -->
+  <g opacity="0.08" stroke="#00ffff" stroke-width="0.5">
+    <line x1="0" y1="64" x2="256" y2="64" />
+    <line x1="0" y1="128" x2="256" y2="128" />
+    <line x1="0" y1="192" x2="256" y2="192" />
+    <line x1="64" y1="0" x2="64" y2="256" />
+    <line x1="128" y1="0" x2="128" y2="256" />
+    <line x1="192" y1="0" x2="192" y2="256" />
+  </g>
+
+  <!-- Code bracket left -->
+  <text x="36" y="160" font-family="monospace" font-size="100" font-weight="bold"
+        fill="#ff69b4" filter="url(#neonStrong)" opacity="0.9">{</text>
+
+  <!-- Code bracket right -->
+  <text x="158" y="160" font-family="monospace" font-size="100" font-weight="bold"
+        fill="#00ffff" filter="url(#neonStrong)" opacity="0.9">}</text>
+
+  <!-- Center diamond / accent -->
+  <polygon points="128,70 145,128 128,186 111,128"
+           fill="none" stroke="#00ff00" stroke-width="2"
+           filter="url(#neon)" opacity="0.8" />
+
+  <!-- Inner dot -->
+  <circle cx="128" cy="128" r="4" fill="#ffffff" filter="url(#neon)" />
+
+  <!-- Small accent lines -->
+  <line x1="80" y1="46" x2="100" y2="46" stroke="#ff69b4" stroke-width="2" opacity="0.5" filter="url(#neon)" />
+  <line x1="156" y1="46" x2="176" y2="46" stroke="#00ffff" stroke-width="2" opacity="0.5" filter="url(#neon)" />
+  <line x1="80" y1="210" x2="100" y2="210" stroke="#00ff00" stroke-width="2" opacity="0.5" filter="url(#neon)" />
+  <line x1="156" y1="210" x2="176" y2="210" stroke="#ffff66" stroke-width="2" opacity="0.5" filter="url(#neon)" />
+</svg>
