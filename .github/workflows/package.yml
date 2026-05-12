@@ -1,14 +1,16 @@
-name: Package VSIX
+name: Release VSIX
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "package.json"
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,14 +19,37 @@ jobs:
         with:
           node-version: 20
 
+      - name: Get version
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Install vsce
         run: npm install -g @vscode/vsce
 
       - name: Package extension
         run: vsce package --allow-missing-repository
 
-      - name: Upload VSIX artifact
-        uses: actions/upload-artifact@v4
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: cyberpunk-amoled-vsix
-          path: "*.vsix"
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Cyberpunk AMOLED v${{ steps.version.outputs.version }}
+          files: "*.vsix"
+          generate_release_notes: true
+
+      - name: Bump patch version
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const [major, minor, patch] = pkg.version.split('.').map(Number);
+            pkg.version = major + '.' + minor + '.' + (patch + 1);
+            require('fs').writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+          "
+
+      - name: Commit version bump
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package.json
+          git commit -m "chore: bump version to $(node -p "require('./package.json').version")"
+          git push
