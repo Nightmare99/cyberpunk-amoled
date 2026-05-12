@@ -2,7 +2,7 @@
   "name": "cyberpunk-amoled",
   "displayName": "Cyberpunk AMOLED",
   "description": "A true AMOLED black theme with cyberpunk neon vibes — hotpink, cyan, lime, and electric highlights.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "you",
   "engines": {
     "vscode": "^1.60.0"
